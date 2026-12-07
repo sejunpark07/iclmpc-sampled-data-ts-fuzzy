@@ -63,8 +63,10 @@ flowchart TB
 ### Aperiodic sampled-data T–S fuzzy model
 
 ```math
-\dot x(t)=\sum_{i=1}^{n_r}\rho_i(\theta(t))\big[A_i x(t)+B_i u(t)\big],\qquad
-u(t)=\kappa\big(\rho(t_k),x(t_k)\big),\ t\in[t_k,t_{k+1}),\quad h_k=t_{k+1}-t_k\in[h_m,h_M]
+\begin{aligned}
+&\dot x(t)=\sum_{i=1}^{n_r}\rho_i(\theta(t))\big[A_i x(t)+B_i u(t)\big],\\
+&u(t)=\kappa\big(\rho(t_k),x(t_k)\big),\quad t\in[t_k,t_{k+1}),\quad h_k=t_{k+1}-t_k\in[h_m,h_M]
+\end{aligned}
 ```
 
 ### ICLMPC problem at sampling instant $t_k$ of iteration $j$
@@ -80,7 +82,10 @@ J^{\mathrm{ICLMPC},j}_{t_k\to t_k+T_p} = \min_{u(\cdot)}\ & \int_{t_k}^{t_k+T_p}
 ### Terminal cost: looped-functional + iteratively minimized function
 
 ```math
-W(x_t)=x_t^\top P x_t+(t_{k+1+n_p}-t)\Big[\zeta^\top S_1\zeta+\mathrm{Sym}\{\zeta^\top S_2x_{t_{k+n_p}}\}+\int_{t_{k+n_p}}^{t}\dot x_s^\top Y\dot x_s\,ds\Big]+(t-t_{k+n_p})\,x_{t_{k+n_p}}^\top Z\,x_{t_{k+n_p}}
+\begin{aligned}
+W(x_t)={}&x_t^\top P x_t+(t_{k+1+n_p}-t)\Big[\zeta^\top S_1\zeta+\mathrm{Sym}\{\zeta^\top S_2x_{t_{k+n_p}}\}+\int_{t_{k+n_p}}^{t}\dot x_s^\top Y\dot x_s\,ds\Big]\\
+&+(t-t_{k+n_p})\,x_{t_{k+n_p}}^\top Z\,x_{t_{k+n_p}},\qquad \zeta=x_t-x_{t_{k+n_p}}
+\end{aligned}
 ```
 
 ```math
