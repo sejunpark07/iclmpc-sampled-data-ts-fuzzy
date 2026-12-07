@@ -43,7 +43,7 @@ H^{j-1}(x)=\underbrace{R^{j-1}(x)}_{\text{iteratively minimized function (learne
 ## How one iteration works
 
 ```mermaid
-flowchart LR
+flowchart TB
     A["Iteration j−1 data<br/>(x, u) at aperiodic t_k"] --> SS["Sampled safe set SSʲ⁻¹"]
     A --> R["Iteratively minimized function<br/>Rʲ⁻¹(x) = min cost-to-go"]
     LMI["LMIs (looped-functional)<br/>→ P, S₁, S₂, Y, Z, h_M"] --> W["W(x) + invariant set 𝒫"]
